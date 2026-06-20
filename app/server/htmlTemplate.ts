@@ -41,12 +41,6 @@ export const getEndTemplate = ({
   <script id="__APP_FLAG__" type="application/json">{"isSSR": true}</script>
   <script id="__REACT_QUERY_STATE__" type="application/json">${dehydratedState}</script>
   ${extractor.getScriptTags()}
-  <noscript>
-    <div style="text-align: center; padding: 20px;">
-      <h1>JavaScript Required</h1>
-      <p>This application requires JavaScript to be enabled.</p>
-    </div>
-  </noscript>
 </body>
 </html>`;
 };

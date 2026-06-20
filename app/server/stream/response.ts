@@ -1,4 +1,7 @@
-import { renderToPipeableStream } from "react-dom/server";
+import {
+  renderToPipeableStream,
+  renderToReadableStream,
+} from "react-dom/server";
 import {
   getStartTemplate,
   getEndTemplate,

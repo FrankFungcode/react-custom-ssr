@@ -13,18 +13,22 @@ export const router = new Router();
 const statsFile = path.resolve(__dirname, "./loadable-stats.json");
 
 router.get("(.*)", async (ctx: Koa.Context) => {
+  //1 
   const extractor = new ChunkExtractor({
     statsFile,
     entrypoints: ["client"],
   });
 
+  //2
   const queryClient = new QueryClient();
   ctx.set("Content-Type", "text/html");
   ctx.status = 200;
   ctx.res.write(start);
 
+  //3
   const { dehydratedState } = await prefetch(ctx, queryClient);
 
+  //4
   const { jsx, helmetContext } = renderApp(
     ctx,
     queryClient,
@@ -32,6 +36,7 @@ router.get("(.*)", async (ctx: Koa.Context) => {
     dehydratedState
   );
 
+  //5
   await response(
     ctx,
     jsx,
@@ -44,7 +49,8 @@ router.get("(.*)", async (ctx: Koa.Context) => {
       extractor,
     }
   );
+  //6
   queryClient?.clear();
-});
+}); 
 
 export default app;
